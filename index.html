@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b22">
+  <title>EcoLoop — Give things a second life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="EcoLoop home"><span class="brand-mark">↻</span><span>eco<span class="brand-light">loop</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="discover"><span>⌕</span> Discover</button>
+        <button class="nav-link" data-view="my-items"><span>▧</span> My listings</button>
+        <button class="nav-link" data-view="requests"><span>⇄</span> Requests <i class="nav-count" id="requestCount">2</i></button>
+        <button class="nav-link" data-view="impact"><span>✳</span> My impact</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-tip"><div class="tip-icon">✦</div><strong>Small swaps.<br>Big impact.</strong><p>Every item reused is one less thing sent to landfill.</p></div>
+        <button class="profile-mini" id="profileButton"><span class="avatar">VG</span><span><b>Vinith G</b><small>Community member</small></span><span class="more">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Community <span>/</span> <b id="crumb">Discover</b></div>
+        <div class="top-actions"><span class="location-pill">⌖ <span>Chennai, India</span></span><button class="icon-button" aria-label="Notifications" id="notifyButton">♧<i></i></button><span class="avatar top-avatar">VG</span></div>
+      </header>
+
+      <section class="view active" id="discoverView">
+        <div class="hero">
+          <div class="hero-copy"><span class="eyebrow"><span class="pulse"></span> THE CIRCULAR COMMUNITY</span>
+            <h1>Give things<br>a <em>second life.</em></h1>
+            <p>Pass on what you no longer need. Find something useful. Together, we make less waste.</p>
+            <div class="hero-actions"><button class="btn btn-primary" id="heroList">＋ List an item</button><button class="btn btn-glass" id="exploreButton">Explore items <span>↘</span></button></div>
+            <div class="hero-proof"><div class="proof-avatars"><span>AR</span><span>MK</span><span>JS</span><b>+2k</b></div><small>People making reuse happen</small></div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of reusable objects">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-card art-card-one"><span>✿</span><small>REUSE MORE</small></div>
+            <div class="art-card art-card-two"><span>♻</span><small>WASTE LESS</small></div>
+            <div class="plant-pot"><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div><div class="leaf leaf-c"></div><div class="stem"></div><div class="pot"></div></div>
+            <div class="floating-tag">↗ <b>One item</b><small>one less waste</small></div>
+          </div>
+          <div class="hero-bottom-line"><span>RETHINK · REUSE · RECIRCULATE</span><span>01 / COMMUNITY EXCHANGE</span></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat"><span class="stat-icon green">↻</span><div><strong id="statItems">1,284</strong><small>Items recirculated</small></div></div>
+          <div class="stat"><span class="stat-icon yellow">♧</span><div><strong id="statMembers">2,091</strong><small>Community members</small></div></div>
+          <div class="stat"><span class="stat-icon blue">☼</span><div><strong id="statWaste">860 kg</strong><small>Estimated waste avoided</small></div></div>
+          <div class="stat-note"><span>✦</span> Your next small action<br>can make a real difference.</div>
+        </div>
+
+        <div class="section-heading" id="itemsSection"><div><span class="eyebrow dark-eyebrow">FIND YOUR NEXT FAVOURITE</span><h2>Good things, going around.</h2><p>Discover pre-loved items shared by your neighbours.</p></div><button class="text-button" id="viewAll">View all items <span>→</span></button></div>
+        <div class="filters">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search items, categories..." aria-label="Search items"><kbd>⌘ K</kbd></div>
+          <div class="filter-chips" id="categoryFilters"><button class="chip selected" data-category="All">All items</button><button class="chip" data-category="Furniture">Furniture</button><button class="chip" data-category="Electronics">Electronics</button><button class="chip" data-category="Books">Books</button><button class="chip" data-category="Home">Home & living</button><button class="chip" data-category="Clothing">Clothing</button></div>
+          <select id="sortSelect" aria-label="Sort listings"><option value="recent">Recently added</option><option value="near">Nearest first</option><option value="az">Name A–Z</option></select>
+        </div>
+        <div class="item-grid" id="itemGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No items found</h3><p>Try another search or category.</p><button class="btn btn-secondary" id="resetFilters">Clear filters</button></div>
+        <div class="load-more-wrap"><button class="btn btn-secondary" id="loadMore">Load more items <span>↓</span></button></div>
+      </section>
+
+      <section class="view" id="my-itemsView">
+        <div class="page-heading"><span class="eyebrow dark-eyebrow">YOUR CONTRIBUTION</span><h1>My listings</h1><p>Keep track of the useful things you've put back into circulation.</p><button class="btn btn-primary" id="addFromListings">＋ Create a listing</button></div>
+        <div class="item-grid" id="myItemsGrid"></div><div class="empty-state hidden" id="myEmpty"><h3>Your shelf is waiting</h3><p>List your first pre-loved item and give it a new home.</p><button class="btn btn-primary" id="emptyList">＋ List an item</button></div>
+      </section>
+
+      <section class="view" id="requestsView">
+        <div class="page-heading"><span class="eyebrow dark-eyebrow">COMMUNITY CONNECTIONS</span><h1>Requests</h1><p>Manage the items you're interested in and requests from neighbours.</p></div>
+        <div class="request-list" id="requestList"></div>
+      </section>
+
+      <section class="view" id="impactView">
+        <div class="page-heading"><span class="eyebrow dark-eyebrow">YOUR CIRCULAR STORY</span><h1>Impact that adds up.</h1><p>A little reuse goes a long way. Here's what your community is making possible.</p></div>
+        <div class="impact-banner"><div><span class="eyebrow">COMMUNITY IMPACT</span><h2>Waste less.<br><em>Live more.</em></h2><p>Every item shared is a resource kept in use for longer.</p></div><div class="impact-big"><strong id="impactCount">1,284</strong><span>items recirculated</span><small>↗ +12.8% this month</small></div></div>
+        <div class="impact-cards"><article><span>♻</span><strong id="impactWaste">860 kg</strong><small>Estimated waste avoided</small></article><article><span>☼</span><strong>3.2 t</strong><small>CO₂e potentially avoided*</small></article><article><span>♡</span><strong>2,091</strong><small>People in the community</small></article></div>
+        <p class="footnote">*Illustrative community estimates for this demo, not independently verified measurements. Actual environmental impact depends on item type, reuse and disposal avoided.</p>
+        <div class="section-heading compact"><div><span class="eyebrow dark-eyebrow">HOW IT WORKS</span><h2>Keep good things in use.</h2></div></div>
+        <div class="steps"><div><b>01</b><h3>Pass it on</h3><p>List something you no longer need.</p></div><div><b>02</b><h3>Find a new home</h3><p>Connect with someone nearby.</p></div><div><b>03</b><h3>Close the loop</h3><p>Arrange a safe handover and celebrate reuse.</p></div></div>
+      </section>
+      <footer class="footer"><span>© 2026 EcoLoop Community</span><span>Designed for a more circular tomorrow <b>↻</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="listingModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" data-close="listingModal" aria-label="Close">×</button><span class="eyebrow dark-eyebrow">PASS IT FORWARD</span><h2 id="modalTitle">List something good.</h2><p class="modal-intro">Give a useful item a new home in your community.</p>
+      <form id="listingForm">
+        <label>Item name<input name="name" required maxlength="60" placeholder="e.g. Wooden study desk"></label>
+        <div class="form-row"><label>Category<select name="category" required><option value="">Choose category</option><option>Furniture</option><option>Electronics</option><option>Books</option><option>Home</option><option>Clothing</option><option>Other</option></select></label><label>Condition<select name="condition" required><option>Good</option><option>Like new</option><option>Fair</option></select></label></div>
+        <label>Description<textarea name="description" required maxlength="240" rows="3" placeholder="Share a few details about the item..."></textarea></label>
+        <div class="form-row"><label>Pickup area<input name="area" required placeholder="e.g. Anna Nagar"></label><label>Approx. distance<input name="distance" type="number" min="0" max="100" value="2" required><small class="field-hint">km from you</small></label></div>
+        <label>Image URL <span class="optional">(optional)</span><input name="image" type="url" placeholder="https://..."></label>
+        <div class="form-note">♧ Please list safe, clean and usable items only. Never share private contact details publicly.</div>
+        <button class="btn btn-primary submit-btn" type="submit">Publish listing <span>→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="detailModal"><div class="modal detail-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close="detailModal">×</button><div id="detailContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
